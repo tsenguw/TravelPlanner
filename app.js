@@ -45,7 +45,7 @@ const ITEMS=[
 {id:'compal',day:4,t:'12:00',n:'コンパル 大須本店',jp:'コンパル 大須本店',ty:'food',meal:'午餐・咖啡',st:'todo',map:'https://maps.app.goo.gl/4FEPnEPCuzXJrUXj7'},
 {id:'osu',day:4,t:'14:00',n:'大須商店街',jp:'大須商店街',ty:'spot',st:'none',map:'https://maps.app.goo.gl/ba9Aezo62Bhg7TMw6'},
 {id:'airbnb',day:4,t:'15:00',n:'入住名古屋 Airbnb',jp:'名古屋 Airbnb',ty:'stay',st:'todo',note:'連住 3 晚，1/23 11:00 退房。',map:LODGE.airbnb.map,more:['待問：能不能先寄放行李？']},
-{id:'houraiken',day:4,t:'20:00',n:'熱田蓬萊軒 本店',jp:'あつた蓬莱軒 本店',ty:'food',meal:'晚餐',st:'cant',note:'無法預約，現場排隊。'},
+{id:'houraiken',day:4,t:'20:00',n:'熱田蓬萊軒 神宮店',jp:'あつた蓬莱軒 神宮店',ty:'food',meal:'晚餐',st:'cant',note:'無法預約，現場排隊。',map:'https://maps.app.goo.gl/byAYziWBk1ceG1788'},
 {id:'konbini',day:4,t:'22:00',n:'超商補隔天早餐',jp:'コンビニ',ty:'other',st:'none',note:'隔天一早去吉卜力，先買好早餐。'},
 {id:'ghibli',day:5,t:'09:00',n:'吉卜力公園',jp:'ジブリパーク',ty:'spot',st:'todo',note:'要搶到 Premium Pass 才能逛內部。',map:'https://maps.app.goo.gl/XvXPqXSQSJyoeL4J9',more:['11/10 13:00 開放預約（注意時差）','11/13：外國遊客版已售罄，日本版還有位子','聽說用 JCB 比較容易刷過','待辦：名古屋住處到吉卜力的高速巴士預約'],links:[L('Lawson Ticket 訂票頁','https://l-tike.com/st1/ghibli-pk-en4/Tt/Ttg010agreement/index'),L('海外版購入教學','https://www.youtube.com/watch?v=fv-1amFrnfA'),L('日本版購入教學','https://www.youtube.com/watch?v=pLllCgnhOXs'),L('LAWSON 取票教學','https://www.youtube.com/watch?v=Mq70CEaqrVc')]},
 {id:'shishimaru',day:5,t:'19:00',n:'獅子丸',jp:'獅子丸 名古屋',ty:'food',meal:'晚餐',st:'cant',note:'無法預約。'},

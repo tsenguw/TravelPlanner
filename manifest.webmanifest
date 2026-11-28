@@ -1,0 +1,9 @@
+{
+  "name": "2027 名古屋冬日大縱走",
+  "short_name": "名古屋之旅",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F3F6F8",
+  "theme_color": "#7891A6",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

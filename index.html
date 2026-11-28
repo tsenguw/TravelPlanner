@@ -1,2 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>名古屋冬日大縱走</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><meta name="theme-color" content="#7891A6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="名古屋之旅"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="stylesheet" href="style.css"></head><body><div id="root"></div><div id="sheetwrap"></div><script src="firebase-config.js"></script><script type="module" src="app.js"></script></body></html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>名古屋冬日大縱走</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><meta name="theme-color" content="#7891A6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="名古屋之旅"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta http-equiv="Cache-Control" content="no-cache"></head><body><div id="root"></div><div id="sheetwrap"></div>
+<script>
+/* 每次開啟先問 version.json（不走快取），用版本號載入最新的 css/js，避免 iPhone 桌面 APP 卡在舊版 */
+(async()=>{let v='0';
+  try{v=(await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).v}catch(e){try{v=localStorage.getItem('ngo-v')||'0'}catch(_){}}
+  try{localStorage.setItem('ngo-v',v)}catch(e){}
+  window.APP_VERSION=v;
+  const l=document.createElement('link');l.rel='stylesheet';l.href='style.css?v='+v;document.head.appendChild(l);
+  const c=document.createElement('script');c.src='firebase-config.js?v='+v;
+  c.onload=c.onerror=()=>{const m=document.createElement('script');m.type='module';m.src='app.js?v='+v;document.body.appendChild(m)};
+  document.body.appendChild(c)})();
+</script></body></html>

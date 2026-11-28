@@ -64,3 +64,8 @@ python3 -m http.server 8000
 | `firebase-config.js` | Firebase 設定（自己填） |
 | `firestore.rules` | Firestore 安全規則 |
 | `firebase.json` | Firebase Hosting／規則部署設定 |
+
+## 更新版本
+
+改完 `app.js`、`style.css` 或 `firebase-config.js` 後，把 `version.json` 的 `v` 改成新的值（例如日期時間）再推上 GitHub。
+已經開著的 APP（包括 iPhone 桌面上的）切回前景時會發現新版本並自動重新載入；GitHub Pages 本身約需 1–2 分鐘部署。

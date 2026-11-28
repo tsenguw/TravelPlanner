@@ -356,4 +356,8 @@ setInterval(()=>{if(U.route==='home'&&!SHEET&&!(document.activeElement&&document
 render();
 if(U.y)requestAnimationFrame(()=>scrollTo(0,U.y));
 initCloud();
+/* 從背景切回來時檢查有沒有新版，有就自動重新載入 */
+async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const {v}=await r.json();if(window.APP_VERSION&&v&&v!==window.APP_VERSION&&!SHEET){toast('有新版本，更新中…');setTimeout(()=>location.reload(),600)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+setInterval(checkUpdate,10*60*1000);
 }

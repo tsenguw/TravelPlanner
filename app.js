@@ -287,13 +287,18 @@ function newExp(day,name,ty){const cat={food:'餐飲',stay:'住宿',spot:'門票
 
 /* ---------- render ---------- */
 const NAV=[['home','首頁','home'],['plan','行程','route'],['ledger','記帳','receipt'],['food','吃','food'],['info','資訊','info']];
-function render(){
+function render(){const y0=window.scrollY,root=document.getElementById('root');
+  /* 先把高度撐住，換內容時頁面不會因為暫時變短而跳回頂端 */
+  root.style.minHeight=root.offsetHeight+'px';
   const r=U.route,pg={home,plan,ledger,food,info,pack,join}[r]||home;
   document.getElementById('root').innerHTML=pg()+(r==='join'?'':`<nav class="bn" aria-label="主選單">${NAV.map(([k,t,i])=>`<button class="${r===k||(r==='pack'&&k==='info')?'on':''}" data-act="go" data-r="${k}" aria-label="${t}"><span class="bub">${ic(i)}</span>${t}</button>`).join('')}</nav>`);
   if(r==='home')fxCalc('j');
   if(r==='plan'){const t=document.querySelector('.tab.on'),bx=document.getElementById('tabs');if(t&&bx)bx.scrollLeft=t.offsetLeft-bx.clientWidth/2+t.offsetWidth/2}
+  const keep=()=>{if(Math.abs(window.scrollY-y0)>2)window.scrollTo(0,y0)};keep();
+  if(document.activeElement&&document.activeElement!==document.body&&!root.contains(document.activeElement)&&!document.getElementById('sheetwrap').contains(document.activeElement))document.activeElement.blur();
+  requestAnimationFrame(()=>{root.style.minHeight='';keep()});
   saveUI()}
-function go(r){U.route=r;try{history.replaceState(null,'','#'+r)}catch(e){}render();scrollTo(0,0)}
+function go(r){U.route=r;try{history.replaceState(null,'','#'+r)}catch(e){}render();requestAnimationFrame(()=>scrollTo(0,0))}
 function toast(t){const n=document.createElement('div');n.className='toast';n.textContent=t;document.body.appendChild(n);setTimeout(()=>n.remove(),1800)}
 function fxCalc(from){const j=document.getElementById('fxj'),t=document.getElementById('fxt');if(!j)return;
   if(from==='j'){const v=parseFloat(j.value.replace(/,/g,''));t.value=isNaN(v)?'':Math.round(v*S.rate.r).toLocaleString('en-US')}

@@ -16,7 +16,7 @@ const DAYS=[
 {d:19,w:'二',title:'高山老街與白川鄉',loc:'takayama',stay:'daihachi'},
 {d:20,w:'三',title:'回名古屋・逛大須',loc:'nagoya',stay:'airbnb'},
 {d:21,w:'四',title:'吉卜力公園',loc:'nagoya',stay:'airbnb'},
-{d:22,w:'五',title:'名古屋城與常滑',loc:'nagoya',stay:'airbnb'},
+{d:22,w:'五',title:'自駕常滑',loc:'nagoya',stay:'airbnb'},
 {d:23,w:'六',title:'回家',loc:'nagoya',stay:null}];
 const DCOL=['#7891A6','#8DA399','#B59A86','#9C8FAE','#7FA0A8','#B08F94','#8E9CB8','#A3A08A'];
 const LODGE={

@@ -265,7 +265,7 @@ function pack(){
 /* ---------- sheets ---------- */
 function openSheet(type,arg){SHEET={type,arg};paintSheet()}
 function closeSheet(){SHEET=null;D=null;paintSheet()}
-function paintSheet(){const w=document.getElementById('sheetwrap');if(!SHEET){w.innerHTML='';return}
+function paintSheet(){const w=document.getElementById('sheetwrap');if(!SHEET){w.innerHTML='';w.dataset.t='';return}
   let b='';const {type,arg}=SHEET;
   if(type==='st'){const x=ITEMS.find(i=>i.id===arg);b=`<h3>${esc(x.n)}</h3><p class="small mute" style="margin:0">點一下換狀態，旅伴的手機會同步。</p><div class="opt">${Object.entries(ST).map(([k,v])=>`<button class="${st(arg)===k?'on':''}" data-act="setst" data-id="${arg}" data-v="${k}"><span class="radio"></span><span><b>${v[0]}</b><small>${v[1]}</small></span></button>`).join('')}</div>`}
   if(type==='driver'){const x=ITEMS.find(i=>i.id===arg);b=`<div class="driver"><div class="small mute">請給司機看</div><div class="big">${esc(x.addr||x.jp||x.n).replace(/\n/g,'<br>')}</div><div class="b" style="font-size:20px">までお願いします</div><p class="small mute">${esc(x.n)}</p><button class="btn dark" data-act="close">關閉</button></div>`}
@@ -281,7 +281,11 @@ function paintSheet(){const w=document.getElementById('sheetwrap');if(!SHEET){w.
     <div class="lbl">分給誰（預設大家均分）</div><div class="chips">${S.members.map(m=>`<button class="chip ${D.split.includes(m.id)?'on':''}" data-act="dsplit" data-k="${m.id}">${D.split.includes(m.id)?ic('check'):''}${esc(m.n)}</button>`).join('')}</div>
     <div class="lbl">付款方式</div><div class="chips">${[['card','刷卡'],['cash','現金'],['ic','IC 卡']].map(([k,v])=>`<button class="chip ${D.m===k?'on':''}" data-act="dm" data-k="${k}">${v}</button>`).join('')}</div>
     <div class="row" style="margin-top:20px">${D.id?`<button class="btn out" data-act="ddel" style="color:var(--rose)">${D.confirm?'再按一次刪除':'刪除'}</button>`:''}<button class="btn dark" style="flex:1" data-act="dsave">記好了</button></div><p class="tiny mute" id="derr" style="color:var(--rose)"></p>`}
-  w.innerHTML=`<div class="scrim" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${b}</div>`}
+  /* 同一張單子重畫時：不重播滑入動畫、保留捲動位置 */
+  const old=w.querySelector('.sheet'),same=old&&w.dataset.t===type,top=same?old.scrollTop:0;
+  w.dataset.t=type;
+  w.innerHTML=`<div class="scrim${same?' still':''}" data-act="close"></div><div class="sheet${same?' still':''}" role="dialog" aria-modal="true"><div class="grab"></div>${b}</div>`;
+  if(same){const n=w.querySelector('.sheet');n.scrollTop=top;requestAnimationFrame(()=>{n.scrollTop=top})}}
 function convLine(){const a=parseFloat(D.amt)||0;return a?(D.cur==='JPY'?'≈ '+nt(a*S.rate.r):'≈ '+yen(a/S.rate.r))+`（¥1,000 = NT$${(S.rate.r*1000).toFixed(1)}）`:`¥1,000 = NT$${(S.rate.r*1000).toFixed(1)}（用首頁的匯率）`}
 function newExp(day,name,ty){const cat={food:'餐飲',stay:'住宿',spot:'門票',move:'交通'}[ty]||'餐飲';D={day,name:name||'',amt:'',cur:'JPY',cat,payer:S.members[0].id,split:S.members.map(m=>m.id),m:'card'};openSheet('exp')}
 

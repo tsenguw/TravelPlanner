@@ -50,7 +50,6 @@ const ITEMS=[
 {id:'ghibli',day:5,t:'09:00',n:'吉卜力公園',jp:'ジブリパーク',ty:'spot',st:'todo',note:'要搶到 Premium Pass 才能逛內部。',map:'https://maps.app.goo.gl/XvXPqXSQSJyoeL4J9',more:['11/10 13:00 開放預約（注意時差）','11/13：外國遊客版已售罄，日本版還有位子','聽說用 JCB 比較容易刷過','待辦：名古屋住處到吉卜力的高速巴士預約'],links:[L('Lawson Ticket 訂票頁','https://l-tike.com/st1/ghibli-pk-en4/Tt/Ttg010agreement/index'),L('海外版購入教學','https://www.youtube.com/watch?v=fv-1amFrnfA'),L('日本版購入教學','https://www.youtube.com/watch?v=pLllCgnhOXs'),L('LAWSON 取票教學','https://www.youtube.com/watch?v=Mq70CEaqrVc')]},
 {id:'shishimaru',day:5,t:'19:00',n:'獅子丸',jp:'麺家 獅子丸',ty:'food',meal:'晚餐',st:'cant',note:'拉麵店，無法預約。名古屋車站新幹線口走路約 5 分。',map:'https://www.google.com/maps/dir/?api=1&destination=%E9%BA%BA%E5%AE%B6%20%E7%8D%85%E5%AD%90%E4%B8%B8%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E4%BA%80%E5%B3%B62-1-1'},
 {id:'car2',day:6,t:'09:00',n:'租車取車（常滑段）',jp:'トヨタレンタカー 名古屋',ty:'move',st:'ok',note:'Toyota 常滑段（約 ¥7,590），18:00 還車。'},
-{id:'castle',day:6,t:'10:00',n:'名古屋城',jp:'名古屋城',ty:'spot',st:'todo'},
 {id:'sumi',day:6,t:'12:00',n:'炭焼き 政',jp:'炭焼き 政',ty:'food',meal:'午餐',st:'cant',note:'常滑やきもの散歩道旁的炭火燒定食。午餐 11:30–13:30。',map:'https://www.google.com/maps/dir/?api=1&destination=%E7%82%AD%E7%84%BC%E3%81%8D%20%E6%94%BF%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%B8%B8%E6%BB%91%E5%B8%82%E9%99%B6%E9%83%B7%E7%94%BA2%E4%B8%81%E7%9B%AE128-1'},
 {id:'tokoname',day:6,t:'13:00',n:'常滑貓貓',jp:'とこなめ招き猫通り',ty:'spot',st:'none',note:'今天有租車，開車過去。'},
 {id:'car2r',day:6,t:'18:00',n:'還車（常滑段）',jp:'トヨタレンタカー 名古屋',ty:'move',st:'none',note:'還車後去吃晚餐。'},

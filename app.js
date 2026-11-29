@@ -67,7 +67,7 @@ const PACK={'隨身物品':['身分證','護照','網卡 (eSIM)','wifi 數據機
 
 /* ---------- state ---------- */
 const uid=()=>Math.random().toString(36).slice(2,9);
-const PERSONAL=['隨身物品','雪具','盥洗用具'];
+const PERSONAL=Object.keys(PACK);
 const personalPack=mid=>PERSONAL.flatMap(c=>PACK[c].map(t=>({id:uid(),l:'m:'+mid,c,t,d:0})));
 function defaults(){
   const members=[{id:'m1',n:'我'},{id:'m2',n:'旅伴 2'},{id:'m3',n:'旅伴 3'},{id:'m4',n:'旅伴 4'}],pack=[];
@@ -75,10 +75,14 @@ function defaults(){
   members.forEach(m=>pack.push(...personalPack(m.id)));
   TODOS.forEach(([t,d])=>pack.push({id:uid(),l:'pre',c:'待辦事項',t,d}));
   pack.forEach((p,i)=>p.o=i);
-  return {schema:3,updatedAt:0,members,rate:{r:0.2098,date:'2026/11/17',src:'台銀現金賣出',auto:true},exp:[],st:{},pack};
+  return {schema:4,updatedAt:0,members,rate:{r:0.2098,date:'2026/11/17',src:'台銀現金賣出',auto:true},exp:[],st:{},pack};
 }
-function migrate(s){if((s.schema||1)>=3)return false;
-  if(s.schema===2){s.pack.forEach(p=>{if(p.l==='pre'&&p.t==='高山還車後的交通'){p.t='高山還車後的交通（還車後接高山 → 名古屋）';p.d=1}});s.schema=3;return true}
+function moveShared(pack,members){const sh=pack.filter(p=>p.l==='s').sort((a,b)=>(a.o||0)-(b.o||0));if(!sh.length)return {add:[],del:[]};let o=Date.now();const add=[];
+  members.forEach(m=>{const own=pack.filter(p=>p.l==='m:'+m.id);sh.forEach(p=>{if(!own.some(x=>x.c===p.c&&x.t===p.t))add.push({id:uid(),l:'m:'+m.id,c:p.c,t:p.t,d:0,o:o++})})});
+  return {add,del:sh.map(p=>p.id)}}
+function migrate(s){if((s.schema||1)>=4)return false;
+  if(s.schema===3){const {add,del}=moveShared(s.pack,s.members);s.pack=s.pack.filter(p=>!del.includes(p.id)).concat(add);s.schema=4;return true}
+  if(s.schema===2){s.pack.forEach(p=>{if(p.l==='pre'&&p.t==='高山還車後的交通'){p.t='高山還車後的交通（還車後接高山 → 名古屋）';p.d=1}});s.schema=3;migrate(s);return true}
   const moving=s.pack.filter(p=>p.l==='s'&&PERSONAL.includes(p.c));
   s.members.forEach(m=>{const own=s.pack.filter(p=>p.l==='m:'+m.id);moving.forEach(p=>{if(!own.some(o=>o.c===p.c&&o.t===p.t))s.pack.push({id:uid(),l:'m:'+m.id,c:p.c,t:p.t,d:0})})});
   s.pack=s.pack.filter(p=>!(p.l==='s'&&PERSONAL.includes(p.c)));s.schema=2;migrate(s);return true}
@@ -94,7 +98,7 @@ const ref=p=>FS.doc(DB,'trips',TRIP,...p.split('/'));
 function cw(pr){SYNC='pending';paintSync();pr.then(()=>{SYNC=navigator.onLine?'ok':'offline';paintSync()}).catch(e=>{console.error(e);SYNC='err';SYNCMSG=e&&e.code||'';paintSync();toast('同步失敗：'+(e&&e.code||'請檢查網路'))})}
 /* every change goes through W: local mode keeps it on this phone, cloud mode writes it to Firestore */
 const W={
-  meta(){if(MODE==='cloud')cw(FS.setDoc(ref('meta/main'),{members:S.members,rate:S.rate,schema:3},{merge:true}));else saveLocal();render()},
+  meta(){if(MODE==='cloud')cw(FS.setDoc(ref('meta/main'),{members:S.members,rate:S.rate,schema:4},{merge:true}));else saveLocal();render()},
   st(id,v){S.st[id]=v;if(MODE==='cloud')cw(FS.setDoc(ref('state/status'),{[id]:v},{merge:true}));else saveLocal();render()},
   exp(r){const i=S.exp.findIndex(x=>x.id===r.id);if(i>=0)S.exp[i]=r;else S.exp.push(r);if(MODE==='cloud')cw(FS.setDoc(ref('expenses/'+r.id),r));else saveLocal();render()},
   delExp(id){S.exp=S.exp.filter(x=>x.id!==id);if(MODE==='cloud')cw(FS.deleteDoc(ref('expenses/'+id)));else saveLocal();render()},
@@ -123,8 +127,13 @@ async function initCloud(){
     SYNC='pending';paintSync();
     await auth.signInAnonymously(auth.getAuth(a));
     const metaRef=ref('meta/main');
-    const seed=await fs.runTransaction(DB,async tx=>{const s=await tx.get(metaRef);if(s.exists())return null;const d=defaults();tx.set(metaRef,{members:d.members,rate:d.rate,schema:3,createdAt:Date.now()});return d});
+    const seed=await fs.runTransaction(DB,async tx=>{const s=await tx.get(metaRef);if(s.exists())return null;const d=defaults();tx.set(metaRef,{members:d.members,rate:d.rate,schema:4,createdAt:Date.now()});return d});
     if(seed){const b=fs.writeBatch(DB);seed.pack.forEach(p=>b.set(ref('pack/'+p.id),p));await b.commit()}
+    /* 舊資料：把「共同」清單的項目搬到每位旅伴的清單（只跑一次，兩支手機同時打開也不會重複） */
+    else try{const m0=await fs.getDoc(metaRef);if(((m0.data()||{}).schema||3)<4){
+      const all=(await fs.getDocs(fs.collection(DB,'trips',TRIP,'pack'))).docs.map(x=>x.data());
+      await fs.runTransaction(DB,async tx=>{const s=await tx.get(metaRef),d=s.data()||{};if((d.schema||3)>=4)return;
+        const {add,del}=moveShared(all,d.members||[]);add.forEach(p=>tx.set(ref('pack/'+p.id),p));del.forEach(id=>tx.delete(ref('pack/'+id)));tx.set(metaRef,{schema:4},{merge:true})})}}catch(e){console.warn('pack migration skipped',e)}
     MODE='cloud';S={...S,exp:[],pack:[],st:{}};
     const mark=m=>{SYNC=m.hasPendingWrites?'pending':m.fromCache?'offline':'ok';paintSync()};
     fs.onSnapshot(metaRef,{includeMetadataChanges:true},s=>{if(s.exists()){const d=s.data();S.members=d.members||S.members;S.rate=d.rate||S.rate}mark(s.metadata);later()});
@@ -235,7 +244,7 @@ function info(){
   const wx=DAYS.map((d,i)=>{const l=LOC[d.loc],[sr]=sun(i);return `<div><b>1/${d.d}</b>${ic(l.wx)}<b>${l.lo}～${l.hi}°</b><span class="mute">${esc(l.n.split('・')[0])}</span><br><span class="mute">日出 ${sr}</span></div>`}).join('');
   const lodges=Object.values(LODGE).map(l=>`<div class="kv"><div><div class="b">${esc(l.n)}</div><div class="tiny mute">${esc(l.dates)}・${esc(l.ci)}</div></div>${navBtn({map:l.map,jp:l.jp,n:l.n})}</div>`).join('');
   return `<h1>資訊</h1><p class="lead">天氣、住宿、交通、緊急電話，點開來看。</p>
-  <button class="card acc" style="width:100%" data-act="go" data-r="pack"><div class="acc-h"><span class="badge">${ic('list')}</span><div><div class="tt">打包清單</div><div class="tiny mute">每人各自的行李、共用電器、出發前要辦的事</div></div><span class="count">${pkd}/${pk.length}</span>${ic('right')}</div></button>
+  <button class="card acc" style="width:100%" data-act="go" data-r="pack"><div class="acc-h"><span class="badge">${ic('list')}</span><div><div class="tt">打包清單</div><div class="tiny mute">每人各自的行李、出發前要辦的事</div></div><span class="count">${pkd}/${pk.length}</span>${ic('right')}</div></button>
   ${acc('wx','snow','天氣','1 月平均氣溫（約）・日出時間',`<div class="wx">${wx}</div><p class="tiny mute">出發前兩週左右再看即時預報。奧飛驒、白川鄉一月大雪是常態，雪鞋、暖暖包要帶。</p><a class="btn out sm" href="https://tenki.jp/" target="_blank" rel="noopener">tenki.jp 預報 ↗</a> <a class="btn out sm" href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">日本氣象廳 ↗</a>`)}
   ${acc('bk','ticket','訂位、買票',todoAll.length?`還有 ${todoAll.length} 項沒處理`:'全部處理好了',todoAll.length?todoAll.map(x=>`<div class="kv"><span>Day ${x.day+1}・${esc(x.n)}</span>${stPill(x.id)}</div>`).join(''):'<p>全部都訂好了。</p>')}
   ${acc('lg','bed','住宿','3 間・點導航直接開 Google Maps',lodges+`<p class="tiny mute">界 奧飛驒地址：岐阜県高山市奥飛騨温泉郷平湯138。</p>`)}
@@ -251,8 +260,8 @@ function info(){
   <h4>同步</h4>${syncHTML()}${MODE==='cloud'?`<p class="tiny mute">旅行代碼：<b>${esc(TRIP)}</b>。記帳、打包清單、訂位狀態、旅伴名字、匯率都存在 Firebase，打開邀請連結的旅伴會即時同步。</p><div class="acts"><button class="btn pri sm" data-act="copyinv">${ic('link')}複製邀請連結</button><button class="btn out sm" data-act="leavetrip">${U.leave?'再按一次離開':'換一個旅行代碼'}</button></div><p class="tiny mute" style="word-break:break-all">${esc(inviteLink())}</p>`:`<p class="tiny mute">${window.FIREBASE_CONFIG?'還沒加入旅行。':'還沒設定 Firebase（見 README），目前資料只存在這支手機。'}</p>${window.FIREBASE_CONFIG?`<button class="btn pri sm" data-act="go" data-r="join">加入或建立旅行</button>`:''}`}<h4>資料來源</h4><p class="tiny mute">行程資料來自 Notion「2027 名古屋冬日大縱走」。</p><a class="btn out sm" href="https://app.notion.com/p/dacfc322965f835d8a7201d5dff51586" target="_blank" rel="noopener">打開 Notion 行程 ↗</a>`)}`}
 
 function pack(){
-  const tabs=[['s','共同','行李']].concat(S.members.map(m=>['m:'+m.id,m.n,'個人'])).concat([['pre','出發前','待辦']]);
-  const cur=tabs.find(t=>t[0]===U.pk)?U.pk:'s',L=S.pack.filter(p=>p.l===cur).sort((a,b)=>(a.o||0)-(b.o||0)),done=L.filter(p=>p.d).length;
+  const tabs=S.members.map(m=>['m:'+m.id,m.n,'個人']).concat([['pre','出發前','待辦']]);
+  const cur=tabs.find(t=>t[0]===U.pk)?U.pk:tabs[0][0];U.pk=cur;const _c=0,L=S.pack.filter(p=>p.l===cur).sort((a,b)=>(a.o||0)-(b.o||0)),done=L.filter(p=>p.d).length;
   const cats=[...new Set(L.map(p=>p.c))],allCats=cur==='pre'?['待辦事項']:[...new Set(Object.keys(PACK).concat(cats))];
   if(!allCats.includes(U.pc))U.pc=allCats[0];
   return `<button class="back" data-act="go" data-r="info">${ic('left')}資訊</button><h1>清單</h1>${syncHTML()}

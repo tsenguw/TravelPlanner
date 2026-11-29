@@ -21,7 +21,7 @@ const DAYS=[
 const DCOL=['#7891A6','#8DA399','#B59A86','#9C8FAE','#7FA0A8','#B08F94','#8E9CB8','#A3A08A'];
 const LODGE={
 kai:{n:'界 奧飛驒',jp:'星野リゾート 界 奥飛騨',dates:'1/16–1/19・3 晚',ci:'15:00 入住',map:'https://maps.app.goo.gl/QVqURoEs7GXEMa9x7',addr:'〒506-1433\n岐阜県高山市奥飛騨温泉郷平湯138'},
-daihachi:{n:'高山 Daihachi',jp:'Daihachi 高山',dates:'1/19–1/20・1 晚',ci:'18:00 入住'},
+daihachi:{n:'高山 Daihachi',jp:'Daihachi 高山',dates:'1/19–1/20・1 晚',ci:'18:00 入住',map:'https://www.google.com/maps/dir/?api=1&destination=Daihachi%20%E5%B2%90%E9%98%9C%E7%9C%8C%E9%AB%98%E5%B1%B1%E5%B8%82%E4%B8%8B%E4%B8%80%E4%B9%8B%E7%94%BA48'},
 airbnb:{n:'名古屋 Airbnb',jp:'名古屋 Airbnb',dates:'1/20–1/23・3 晚',ci:'15:00 入住・1/23 11:00 退房',map:'https://maps.app.goo.gl/2qta1A7gbyxYGsaZ8'}};
 const L=(t,u)=>({t,u});
 const ITEMS=[
@@ -36,26 +36,26 @@ const ITEMS=[
 {id:'locker',day:3,t:'10:00',n:'高山車站寄放行李',jp:'高山駅 コインロッカー',ty:'move',st:'none',note:'先把行李寄在車站，再輕裝逛老街。',links:[L('高山車站置物櫃資訊','https://coin-locker.net/takayama/')]},
 {id:'oldtown',day:3,t:'10:00',n:'高山老街',jp:'高山 古い町並',ty:'spot',st:'none',map:'https://maps.app.goo.gl/9bbDBZgNJg9Vd39Q6'},
 {id:'asaichi',day:3,t:'10:30',n:'宮川朝市',jp:'宮川朝市',ty:'spot',st:'none',map:'https://maps.app.goo.gl/jdreQDPXxA4TLNP5A'},
-{id:'car1',day:3,t:'13:00',n:'租車取車（高山段）',jp:'トヨタレンタカー 高山',ty:'move',st:'ok',note:'Toyota 高山段（約 ¥115XX），開去白川鄉，1/20 早上還車。'},
+{id:'car1',day:3,t:'13:00',n:'租車取車（高山段）',jp:'トヨタレンタカー 高山駅前店',ty:'move',st:'ok',note:'Toyota 高山段（約 ¥115XX），開去白川鄉，1/20 早上還車。'},
 {id:'shirakawa',day:3,t:'14:00',n:'白川鄉合掌村',jp:'白川郷 合掌造り集落',ty:'spot',st:'none',note:'非點燈日白天可以自駕到「せせらぎ公園停車場」，不用預約，16:00 以前進場。村內核心區全年禁止外來車輛。',map:'https://maps.app.goo.gl/vYdZBESmiG7mzoUR8',park:'https://maps.app.goo.gl/M4ZeUTcraeqNqPL89',more:['冬日點燈預計在週日（約 1/17 或 1/24），點燈日 15:00 起管制，沒預約的車不能進村。','1/19 是週二，照目前資訊不會碰到點燈管制。'],links:[L('白川鄉點燈交通整理','https://www.travelclassroom.net/2018/07/shirakawago.html')]},
-{id:'daihachi',day:3,t:'18:00',n:'入住高山 Daihachi',jp:'Daihachi 高山',ty:'stay',st:'ok',note:'住一晚。'},
-{id:'tkdin',day:3,t:'19:00',n:'高山晚餐（待定）',jp:'高山 飛騨牛',ty:'food',meal:'晚餐',st:'todo',note:'還沒決定吃哪間。'},
-{id:'car1r',day:4,t:'',tx:'出發前',sk:'09:59',n:'還車（高山段）',jp:'トヨタレンタカー 高山',ty:'move',st:'none',note:'還完車再接高山 → 名古屋。'},
+{id:'daihachi',day:3,t:'18:00',n:'入住高山 Daihachi',jp:'Daihachi 高山',ty:'stay',st:'ok',note:'住一晚。地址：高山市下一之町48，離高山車站走路約 15 分。',map:LODGE.daihachi.map},
+{id:'tkdin',day:3,t:'19:00',n:'高山晚餐（待定）',jp:'高山 飛騨牛',ty:'food',meal:'晚餐',st:'todo',note:'還沒決定吃哪間，導航會列出高山的飛驒牛餐廳。',map:'https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E5%B1%B1%20%E9%A3%9B%E9%A8%A8%E7%89%9B%20%E3%83%87%E3%82%A3%E3%83%8A%E3%83%BC'},
+{id:'car1r',day:4,t:'',tx:'出發前',sk:'09:59',n:'還車（高山段）',jp:'トヨタレンタカー 高山駅前店',ty:'move',st:'none',note:'還完車再接高山 → 名古屋。'},
 {id:'bus',day:4,t:'10:00',e:'11:30',n:'高山 → 名古屋',jp:'名古屋駅',ty:'move',st:'ok',note:'還車後出發。'},
 {id:'compal',day:4,t:'12:00',n:'コンパル 大須本店',jp:'コンパル 大須本店',ty:'food',meal:'午餐・咖啡',st:'todo',map:'https://maps.app.goo.gl/4FEPnEPCuzXJrUXj7'},
 {id:'osu',day:4,t:'14:00',n:'大須商店街',jp:'大須商店街',ty:'spot',st:'none',map:'https://maps.app.goo.gl/ba9Aezo62Bhg7TMw6'},
 {id:'airbnb',day:4,t:'15:00',n:'入住名古屋 Airbnb',jp:'名古屋 Airbnb',ty:'stay',st:'todo',note:'連住 3 晚，1/23 11:00 退房。',map:LODGE.airbnb.map,more:['待問：能不能先寄放行李？']},
 {id:'houraiken',day:4,t:'20:00',n:'熱田蓬萊軒 神宮店',jp:'あつた蓬莱軒 神宮店',ty:'food',meal:'晚餐',st:'cant',note:'無法預約，現場排隊。',map:'https://maps.app.goo.gl/byAYziWBk1ceG1788'},
-{id:'konbini',day:4,t:'22:00',n:'超商補隔天早餐',jp:'コンビニ',ty:'other',st:'none',note:'隔天一早去吉卜力，先買好早餐。'},
+{id:'konbini',day:4,t:'22:00',n:'超商補隔天早餐',jp:'コンビニ',ty:'other',st:'none',note:'隔天一早去吉卜力，先買好早餐。導航會列出附近的超商。',map:'https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%B3%E3%83%93%E3%83%8B'},
 {id:'ghibli',day:5,t:'09:00',n:'吉卜力公園',jp:'ジブリパーク',ty:'spot',st:'todo',note:'要搶到 Premium Pass 才能逛內部。',map:'https://maps.app.goo.gl/XvXPqXSQSJyoeL4J9',more:['11/10 13:00 開放預約（注意時差）','11/13：外國遊客版已售罄，日本版還有位子','聽說用 JCB 比較容易刷過','待辦：名古屋住處到吉卜力的高速巴士預約'],links:[L('Lawson Ticket 訂票頁','https://l-tike.com/st1/ghibli-pk-en4/Tt/Ttg010agreement/index'),L('海外版購入教學','https://www.youtube.com/watch?v=fv-1amFrnfA'),L('日本版購入教學','https://www.youtube.com/watch?v=pLllCgnhOXs'),L('LAWSON 取票教學','https://www.youtube.com/watch?v=Mq70CEaqrVc')]},
-{id:'shishimaru',day:5,t:'19:00',n:'獅子丸',jp:'獅子丸 名古屋',ty:'food',meal:'晚餐',st:'cant',note:'無法預約。'},
+{id:'shishimaru',day:5,t:'19:00',n:'獅子丸',jp:'麺家 獅子丸',ty:'food',meal:'晚餐',st:'cant',note:'拉麵店，無法預約。名古屋車站新幹線口走路約 5 分。',map:'https://www.google.com/maps/dir/?api=1&destination=%E9%BA%BA%E5%AE%B6%20%E7%8D%85%E5%AD%90%E4%B8%B8%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E4%BA%80%E5%B3%B62-1-1'},
 {id:'car2',day:6,t:'09:00',n:'租車取車（常滑段）',jp:'トヨタレンタカー 名古屋',ty:'move',st:'ok',note:'Toyota 常滑段（約 ¥7,590），18:00 還車。'},
 {id:'castle',day:6,t:'10:00',n:'名古屋城',jp:'名古屋城',ty:'spot',st:'todo'},
-{id:'sumi',day:6,t:'12:00',n:'炭焼き 政',jp:'炭焼き 政',ty:'food',meal:'午餐',st:'cant',note:'無法預約。'},
+{id:'sumi',day:6,t:'12:00',n:'炭焼き 政',jp:'炭焼き 政',ty:'food',meal:'午餐',st:'cant',note:'常滑やきもの散歩道旁的炭火燒定食。午餐 11:30–13:30。',map:'https://www.google.com/maps/dir/?api=1&destination=%E7%82%AD%E7%84%BC%E3%81%8D%20%E6%94%BF%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%B8%B8%E6%BB%91%E5%B8%82%E9%99%B6%E9%83%B7%E7%94%BA2%E4%B8%81%E7%9B%AE128-1'},
 {id:'tokoname',day:6,t:'13:00',n:'常滑貓貓',jp:'とこなめ招き猫通り',ty:'spot',st:'none',note:'今天有租車，開車過去。'},
 {id:'car2r',day:6,t:'18:00',n:'還車（常滑段）',jp:'トヨタレンタカー 名古屋',ty:'move',st:'none',note:'還車後去吃晚餐。'},
 {id:'yellow',day:6,t:'19:00',n:'Yellow Noritakeshinmachi',jp:'Yellow Noritakeshinmachi',ty:'food',meal:'晚餐',st:'cant',note:'無法預約。'},
-{id:'bucyo',day:7,t:'',n:'Bucyo Coffee',jp:'Bucyo Coffee',ty:'food',meal:'咖啡',st:'cant',note:'時間待定。'},
+{id:'bucyo',day:7,t:'',n:'Bucyo Coffee',jp:'BUCYO COFFEE ブチョーコーヒー',ty:'food',meal:'咖啡',st:'cant',note:'時間待定。名古屋車站走路約 12 分，營業 7:15–17:00，常排隊。',map:'https://www.google.com/maps/dir/?api=1&destination=BUCYO%20COFFEE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%85%E5%8D%971-10-9'},
 {id:'f2',day:7,t:'12:05',e:'14:30',n:'名古屋 → 桃園',jp:'中部国際空港 セントレア',ty:'move',st:'ok',note:'退稅新制建議提早 3–4 小時到機場（約 08:00–09:00）。液體退稅品托運前要主動告知地勤。'}];
 const FLIGHTS=[{k:'去程',date:'1/16（六）',a:'07:35',b:'11:05',fa:'TPE 桃園',fb:'NGO 中部',dur:'約 2 小時 30 分',note:'時間為當地時間'},{k:'回程',date:'1/23（六）',a:'12:05',b:'14:30',fa:'NGO 中部',fb:'TPE 桃園',dur:'約 3 小時 25 分',note:'退稅新制：建議 08:00–09:00 到機場'}];
 const TY={move:['交通','train'],stay:['住宿','bed'],spot:['景點','mountain'],food:['美食','bowl'],other:['其他','store']};

@@ -55,7 +55,7 @@ const ITEMS=[
 {id:'tokoname',day:6,t:'13:00',n:'常滑貓貓',jp:'とこなめ招き猫通り',ty:'spot',st:'none',note:'今天有租車，開車過去。'},
 {id:'car2r',day:6,t:'18:00',n:'還車（常滑段）',jp:'トヨタレンタカー 名古屋',ty:'move',st:'none',note:'還車後去吃晚餐。'},
 {id:'yellow',day:6,t:'19:00',n:'Yellow Noritakeshinmachi',jp:'Yellow Noritakeshinmachi',ty:'food',meal:'晚餐',st:'cant',note:'無法預約。'},
-{id:'bucyo',day:7,t:'',n:'Bucyo Coffee',jp:'BUCYO COFFEE ブチョーコーヒー',ty:'food',meal:'咖啡',st:'cant',note:'時間待定。名古屋車站走路約 12 分，營業 7:15–17:00，常排隊。',map:'https://www.google.com/maps/dir/?api=1&destination=BUCYO%20COFFEE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%85%E5%8D%971-10-9'},
+{id:'bucyo',day:7,t:'08:00',n:'Bucyo Coffee',jp:'BUCYO COFFEE ブチョーコーヒー',ty:'food',meal:'咖啡',st:'cant',note:'名古屋車站走路約 12 分，營業 7:15–17:00，常排隊。',map:'https://www.google.com/maps/dir/?api=1&destination=BUCYO%20COFFEE%20%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E6%9D%91%E5%8C%BA%E5%90%8D%E9%A7%85%E5%8D%971-10-9'},
 {id:'f2',day:7,t:'12:05',e:'14:30',n:'名古屋 → 桃園',jp:'中部国際空港 セントレア',ty:'move',st:'ok',note:'退稅新制建議提早 3–4 小時到機場（約 08:00–09:00）。液體退稅品托運前要主動告知地勤。'}];
 const FLIGHTS=[{k:'去程',date:'1/16（六）',a:'07:35',b:'11:05',fa:'TPE 桃園',fb:'NGO 中部',dur:'約 2 小時 30 分',note:'時間為當地時間'},{k:'回程',date:'1/23（六）',a:'12:05',b:'14:30',fa:'NGO 中部',fb:'TPE 桃園',dur:'約 3 小時 25 分',note:'退稅新制：建議 08:00–09:00 到機場'}];
 const TY={move:['交通','train'],stay:['住宿','bed'],spot:['景點','mountain'],food:['美食','bowl'],other:['其他','store']};

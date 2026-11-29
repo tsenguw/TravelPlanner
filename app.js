@@ -36,7 +36,7 @@ const ITEMS=[
 {id:'locker',day:3,t:'10:00',n:'高山車站寄放行李',jp:'高山駅 コインロッカー',ty:'move',st:'none',note:'先把行李寄在車站，再輕裝逛老街。',links:[L('高山車站置物櫃資訊','https://coin-locker.net/takayama/')],map:'https://maps.app.goo.gl/MbAxYkcxqWMTMLb58'},
 {id:'oldtown',day:3,t:'10:00',n:'高山老街',jp:'高山 古い町並',ty:'spot',st:'none',map:'https://maps.app.goo.gl/9bbDBZgNJg9Vd39Q6'},
 {id:'asaichi',day:3,t:'10:30',n:'宮川朝市',jp:'宮川朝市',ty:'spot',st:'none',map:'https://maps.app.goo.gl/jdreQDPXxA4TLNP5A'},
-{id:'car1',day:3,t:'13:00',n:'租車取車（高山段）',jp:'トヨタレンタカー 高山駅前店',ty:'move',st:'ok',note:'Toyota 高山段（約 ¥115XX），開去白川鄉，1/20 早上還車。'},
+{id:'car1',day:3,t:'13:00',n:'租車取車（高山段）',jp:'トヨタレンタカー 高山駅前店',ty:'move',st:'ok'},
 {id:'shirakawa',day:3,t:'14:00',n:'白川鄉合掌村',jp:'白川郷 合掌造り集落',ty:'spot',st:'none',note:'非點燈日白天可以自駕到「せせらぎ公園停車場」，不用預約，16:00 以前進場。村內核心區全年禁止外來車輛。',map:'https://maps.app.goo.gl/vYdZBESmiG7mzoUR8',park:'https://maps.app.goo.gl/M4ZeUTcraeqNqPL89',more:['冬日點燈預計在週日（約 1/17 或 1/24），點燈日 15:00 起管制，沒預約的車不能進村。','1/19 是週二，照目前資訊不會碰到點燈管制。'],links:[L('白川鄉點燈交通整理','https://www.travelclassroom.net/2018/07/shirakawago.html')]},
 {id:'daihachi',day:3,t:'18:00',n:'入住高山 Daihachi',jp:'Daihachi 高山',ty:'stay',st:'ok',note:'住一晚。地址：高山市下一之町48，離高山車站走路約 15 分。',map:LODGE.daihachi.map},
 {id:'tkdin',day:3,t:'19:00',n:'高山晚餐（待定）',jp:'高山 飛騨牛',ty:'food',meal:'晚餐',st:'todo',note:'還沒決定吃哪間，導航會列出高山的飛驒牛餐廳。',map:'https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E5%B1%B1%20%E9%A3%9B%E9%A8%A8%E7%89%9B%20%E3%83%87%E3%82%A3%E3%83%8A%E3%83%BC'},

@@ -200,7 +200,7 @@ function itemCard(x,opts={}){
 
 function plan(){
   const i=U.day,d=DAYS[i],[sr,ss]=sun(i),td=dayTodo(i),spend=S.exp.filter(e=>e.day===i),sum=spend.reduce((a,e)=>a+toT(e),0),lg=d.stay&&LODGE[d.stay];
-  return `<h1>行程</h1><p class="lead">綠色按鈕直接打開 Google Maps；有「停車場」的，開車導航到停車場最方便。</p>
+  return `<h1>行程</h1><p class="lead">「導航」按鈕直接打開 Google Maps；有「停車場」的，開車導航到停車場最方便。</p>
   <div class="tabs" id="tabs">${DAYS.map((x,k)=>`<button class="tab ${k===i?'on':''}" data-act="day" data-i="${k}"><b>Day ${k+1}</b><span>1/${x.d}</span></button>`).join('')}</div>
   <div class="card sum"><div class="kk"><span class="dot" style="background:${DCOL[i]}"></span>DAY ${i+1}・${dlabel(i)}</div><div class="ti">${esc(d.title)}</div><div class="small mute">${esc(LOC[d.loc].n)}・日出 ${sr}・日落 ${ss}</div>
   <div style="margin:10px 0">${td?`<span class="pill p-todo">還有 ${td} 項沒訂</span>`:`<span class="pill p-ok">${ic('check')}訂位、門票都處理好了</span>`}</div>
